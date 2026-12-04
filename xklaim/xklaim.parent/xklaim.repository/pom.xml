@@ -266,6 +266,11 @@
 											<sourceDirectory>${project.build.directory}/repository</sourceDirectory>
 											<copyAs>releases/${qualifiedVersion}</copyAs>
 										</copy>
+										<copy>
+											<sourceDirectory>${project.build.directory}/repository</sourceDirectory>
+											<copyAs>latest</copyAs>
+											<replace>true</replace>
+										</copy>
 									</copies>
 									<composites>
 										<composite>

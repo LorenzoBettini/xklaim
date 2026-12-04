@@ -21,7 +21,8 @@ access to `xklaim-releases`, run the following command.
 
 The p2 composite Maven plugin fetches the `master` branch, copies the
 Tycho-built site into `releases/<qualifiedVersion>/` and registers that release
-in `updates/<major>.x/<major>.<minor>.x/`. The major composite and site root
+in `updates/<major>.x/<major>.<minor>.x/`. Each release also replaces `latest/`
+with a standalone copy of the same site. The major composite and site root
 reference the corresponding update lines. The plugin preserves historical
 releases and pushes the updated site. For the snapshot site, use
 `-Prelease-composite,release-snapshots`.
