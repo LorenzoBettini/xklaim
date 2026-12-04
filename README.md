@@ -5,6 +5,9 @@
 
 Java 21 is required.
 
+The development build uses `xtext-tycho-parent` 0.26.0, Xtext 2.44.0,
+MWE2 2.27.0, and Eclipse 2026-09.
+
 Eclipse update site: https://lorenzobettini.github.io/xklaim-releases/
 
 Eclipse distributions with Xklaim installed: https://sourceforge.net/projects/xklaim/files/products/
