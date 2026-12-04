@@ -14,6 +14,7 @@ Eclipse distributions with Xklaim installed: https://sourceforge.net/projects/xk
 
 ## Documentation
 
+- [Release procedure](documentation/RELEASING.md) for publishing and previewing the Eclipse update site.
 - [X-KLAIM user guide](documentation/XKLAIM_USER_GUIDE.md): language syntax, tuple-space operations, process mobility, IDE workflow, and examples.
 - [KLAVA user guide](documentation/KLAVA_USER_GUIDE.md): Java runtime concepts behind tuple spaces, localities, matching, blocking operations, and mobility.
 - [IMC user guide](documentation/IMC_USER_GUIDE.md): lower-level communication and networking layer used by KLAVA and X-KLAIM.

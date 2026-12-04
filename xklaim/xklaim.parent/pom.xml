@@ -76,9 +76,6 @@
     <!-- properties for deploying the composite update site
       on GitHub Pages -->
     <github-update-repo>git@github.com:LorenzoBettini/xklaim-releases.git</github-update-repo>
-    <github-local-clone>${project.build.directory}/checkout</github-local-clone>
-    <releases-directory>${github-local-clone}/releases</releases-directory>
-    <current-release-directory>${releases-directory}/${qualifiedVersion}</current-release-directory>
     <!-- The label for the Composite sites -->
     <site.label>Xklaim Site</site.label>
 
@@ -176,6 +173,27 @@
         <skip.imc.tests>true</skip.imc.tests>
         <skip.klava.tests>true</skip.klava.tests>
       </properties>
+      <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <artifactId>maven-install-plugin</artifactId>
+              <executions>
+                <execution>
+                  <id>default-install</id>
+                  <phase>none</phase>
+                </execution>
+              </executions>
+            </plugin>
+            <plugin>
+              <artifactId>maven-deploy-plugin</artifactId>
+              <configuration>
+                <skip>true</skip>
+              </configuration>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
     </profile>
     <profile>
       <id>release-ide</id> <!-- release IDE products on Sourceforge -->
