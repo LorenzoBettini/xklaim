@@ -283,6 +283,7 @@
 											<childrenToAdd>
 												<childToAdd>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.x</childToAdd>
 											</childrenToAdd>
+											<keep>3</keep>
 										</composite>
 										<composite>
 											<outputDirectory>${p2.site.stagingDirectory}</outputDirectory>
