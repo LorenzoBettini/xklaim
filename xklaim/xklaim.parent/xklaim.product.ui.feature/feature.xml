@@ -2,7 +2,7 @@
 <feature
       id="xklaim.product.ui.feature"
       label="Xklaim IDE External Components"
-      version="2.5.2.qualifier"
+      version="2.5.3.qualifier"
       provider-name="Lorenzo Bettini">
 
    <requires>
