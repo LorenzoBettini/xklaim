@@ -255,8 +255,8 @@ after the operation. For operations used as boolean conditions, especially
 timeout and non-blocking forms, the continuation is the branch whose condition
 actually succeeded.
 
-For non-blocking retrievals, bind and use the variables only on the branch where
-the operation succeeded:
+For non-blocking or timed retrievals, check the operation's boolean result
+before using the formal fields as matched values:
 
 ```xklaim
 if (in_nb("person", var String name, var Integer age)@self) {
@@ -266,11 +266,12 @@ if (in_nb("person", var String name, var Integer age)@self) {
 }
 ```
 
-`in_nb` and `read_nb` try once and return immediately. If they return `false`,
-there was no matching tuple, so the formal fields should be treated as
-unbound for the failed branch. In compound boolean expressions, remember normal
-short-circuiting rules: a formal field is meaningful only if the operation that
-declared it was actually evaluated and succeeded.
+`in_nb` and `read_nb` try once and return immediately. When a non-blocking or
+timed retrieval returns `false`, its formal fields are unbound and have the
+value `null`. This also applies when the retrieval is used as a statement or
+when a loop condition succeeds on one iteration and fails on a later one.
+In a compound boolean expression, short-circuiting can skip the retrieval
+entirely.
 
 ## Built-In Helpers
 

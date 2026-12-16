@@ -32,6 +32,7 @@ import xklaim.xklaim.XklaimBlockingRetrieveOperation;
 import xklaim.xklaim.XklaimEvalOperation;
 import xklaim.xklaim.XklaimInlineProcess;
 import xklaim.xklaim.XklaimNodeEnvironmentEntry;
+import xklaim.xklaim.XklaimNonBlockingRetrieveOperation;
 import xklaim.xklaim.XklaimOrOperation;
 
 public class XklaimXbaseCompiler extends XbaseCompiler {
@@ -101,13 +102,13 @@ public class XklaimXbaseCompiler extends XbaseCompiler {
 			timeout = blockOp.getTimeout();
 			internalToJavaStatement(timeout, appendable, true);
 		}
-		if (isReferenced) {
-			final var opVar = appendable.declareSyntheticVariable(e, "_" + e.getOp());
-			appendable.newLine();
+		final boolean canMiss = timeout != null || e instanceof XklaimNonBlockingRetrieveOperation;
+		String resultVariable = null;
+		appendable.newLine();
+		if (isReferenced || (hasFormalFields && canMiss)) {
+			resultVariable = appendable.declareSyntheticVariable(e, "_" + e.getOp());
 			appendable.append(Boolean.TYPE);
-			appendable.append(" " + opVar + " = ");
-		} else {
-			appendable.newLine();
+			appendable.append(" " + resultVariable + " = ");
 		}
 		appendable.append(e.getOp() + (timeout != null ? "_t" : ""));
 		appendable.append("(");
@@ -129,7 +130,7 @@ public class XklaimXbaseCompiler extends XbaseCompiler {
 		}
 		appendable.append(");");
 		if (hasFormalFields) {
-			assignValuesToFormalFields(arguments, tupleName, appendable);
+			assignValuesToFormalFields(arguments, tupleName, canMiss ? resultVariable : null, appendable);
 		}
 		return appendable;
 	}
@@ -139,7 +140,7 @@ public class XklaimXbaseCompiler extends XbaseCompiler {
 	 * has been created because it contains formal fields; later, the formal fields
 	 * must be given the values retrieved through pattern matching.
 	 * 
-	 * See {@link #assignValuesToFormalFields(List, String, ITreeAppendable)}
+	 * See {@link #assignValuesToFormalFields(List, String, String, ITreeAppendable)}
 	 * 
 	 * @param arguments
 	 * @param hasFormalFields
@@ -177,10 +178,11 @@ public class XklaimXbaseCompiler extends XbaseCompiler {
 	 * 
 	 * @param arguments
 	 * @param tupleName
+	 * @param resultVariable the match result for a timed or non-blocking retrieval, or null
 	 * @param appendable
 	 */
 	private void assignValuesToFormalFields(final List<XExpression> arguments, String tupleName,
-			final ITreeAppendable appendable) {
+			String resultVariable, final ITreeAppendable appendable) {
 		var i = 0;
 		for (final XExpression a : arguments) {
 			if (xklaimModelUtil.isFormalField(a)) {
@@ -190,9 +192,17 @@ public class XklaimXbaseCompiler extends XbaseCompiler {
 				// might have been renamed to avoid duplication in generated code
 				// e.g., for blocks of the shape in(var String s)@self ; in(var Integer s)@self
 				// which are legal in Xklaim
-				appendable.append(appendable.getName(a) + " = (");
+				appendable.append(appendable.getName(a) + " = ");
+				if (resultVariable != null) {
+					appendable.append(resultVariable + " ? ");
+				}
+				appendable.append("(");
 				appendable.append(formalField.getType().getType());
-				appendable.append(") " + tupleName + ".getItem(" + Integer.valueOf(i) + ");");
+				appendable.append(") " + tupleName + ".getItem(" + Integer.valueOf(i) + ")");
+				if (resultVariable != null) {
+					appendable.append(" : null");
+				}
+				appendable.append(";");
 			}
 			i++;
 		}

@@ -516,7 +516,7 @@ public class XklaimCompilerTest {
 				    Integer i = null;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in_nb = in_nb(_Tuple, this.self);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				    if (_in_nb) {
 				      InputOutput.<Integer>println(i);
 				    } else {
@@ -525,7 +525,7 @@ public class XklaimCompilerTest {
 				    Integer i_1 = null;
 				    Tuple _Tuple_1 = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _read_nb = read_nb(_Tuple_1, this.self);
-				    i_1 = (Integer) _Tuple_1.getItem(0);
+				    i_1 = _read_nb ? (Integer) _Tuple_1.getItem(0) : null;
 				    if (_read_nb) {
 				      InputOutput.<Integer>println(i_1);
 				    } else {
@@ -580,13 +580,13 @@ public class XklaimCompilerTest {
 				    boolean _and = false;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in = in_t(_Tuple, this.self, 1000);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in ? (Integer) _Tuple.getItem(0) : null;
 				    if (!_in) {
 				      _and = false;
 				    } else {
 				      Tuple _Tuple_1 = new Tuple(new Object[] {String.class});
 				      boolean _in_1 = in_t(_Tuple_1, this.self, 1000);
-				      l = (String) _Tuple_1.getItem(0);
+				      l = _in_1 ? (String) _Tuple_1.getItem(0) : null;
 				      boolean _not = (!_in_1);
 				      _and = _not;
 				    }
@@ -598,7 +598,7 @@ public class XklaimCompilerTest {
 				    Integer i_1 = null;
 				    Tuple _Tuple_2 = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _read = read_t(_Tuple_2, this.self, timeout);
-				    i_1 = (Integer) _Tuple_2.getItem(0);
+				    i_1 = _read ? (Integer) _Tuple_2.getItem(0) : null;
 				    if (_read) {
 				      InputOutput.<Integer>println(i_1);
 				    } else {
@@ -643,13 +643,13 @@ public class XklaimCompilerTest {
 				    boolean _and = false;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in_nb = in_nb(_Tuple, this.self);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				    if (!_in_nb) {
 				      _and = false;
 				    } else {
 				      Tuple _Tuple_1 = new Tuple(new Object[] {String.class});
 				      boolean _in_nb_1 = in_nb(_Tuple_1, this.self);
-				      l = (String) _Tuple_1.getItem(0);
+				      l = _in_nb_1 ? (String) _Tuple_1.getItem(0) : null;
 				      boolean _not = (!_in_nb_1);
 				      _and = _not;
 				    }
@@ -695,13 +695,13 @@ public class XklaimCompilerTest {
 				    boolean _and = false;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in_nb = in_nb(_Tuple, this.self);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				    if (!_in_nb) {
 				      _and = false;
 				    } else {
 				      Tuple _Tuple_1 = new Tuple(new Object[] {String.class});
 				      boolean _in_nb_1 = in_nb(_Tuple_1, this.self);
-				      l = (String) _Tuple_1.getItem(0);
+				      l = _in_nb_1 ? (String) _Tuple_1.getItem(0) : null;
 				      boolean _not = (!_in_nb_1);
 				      _and = _not;
 				    }
@@ -711,13 +711,13 @@ public class XklaimCompilerTest {
 				      boolean _and_1 = false;
 				      Tuple _Tuple_2 = new Tuple(new Object[] {Integer.class, this.s});
 				      boolean _in_nb_2 = in_nb(_Tuple_2, this.self);
-				      i = (Integer) _Tuple_2.getItem(0);
+				      i = _in_nb_2 ? (Integer) _Tuple_2.getItem(0) : null;
 				      if (!_in_nb_2) {
 				        _and_1 = false;
 				      } else {
 				        Tuple _Tuple_3 = new Tuple(new Object[] {String.class});
 				        boolean _in_nb_3 = in_nb(_Tuple_3, this.self);
-				        l = (String) _Tuple_3.getItem(0);
+				        l = _in_nb_3 ? (String) _Tuple_3.getItem(0) : null;
 				        boolean _not_1 = (!_in_nb_3);
 				        _and_1 = _not_1;
 				      }
@@ -760,13 +760,13 @@ public class XklaimCompilerTest {
 				    boolean _and = false;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in_nb = in_nb(_Tuple, this.self);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				    if (!_in_nb) {
 				      _and = false;
 				    } else {
 				      Tuple _Tuple_1 = new Tuple(new Object[] {String.class});
 				      boolean _in_nb_1 = in_nb(_Tuple_1, this.self);
-				      l = (String) _Tuple_1.getItem(0);
+				      l = _in_nb_1 ? (String) _Tuple_1.getItem(0) : null;
 				      boolean _not = (!_in_nb_1);
 				      _and = _not;
 				    }
@@ -776,13 +776,13 @@ public class XklaimCompilerTest {
 				      boolean _and_1 = false;
 				      Tuple _Tuple_2 = new Tuple(new Object[] {Integer.class, this.s});
 				      boolean _in_nb_2 = in_nb(_Tuple_2, this.self);
-				      i = (Integer) _Tuple_2.getItem(0);
+				      i = _in_nb_2 ? (Integer) _Tuple_2.getItem(0) : null;
 				      if (!_in_nb_2) {
 				        _and_1 = false;
 				      } else {
 				        Tuple _Tuple_3 = new Tuple(new Object[] {String.class});
 				        boolean _in_nb_3 = in_nb(_Tuple_3, this.self);
-				        l = (String) _Tuple_3.getItem(0);
+				        l = _in_nb_3 ? (String) _Tuple_3.getItem(0) : null;
 				        boolean _not_1 = (!_in_nb_3);
 				        _and_1 = _not_1;
 				      }
@@ -827,14 +827,14 @@ public class XklaimCompilerTest {
 				      Integer i = null;
 				      Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				      boolean _in_nb = in_nb(_Tuple, this.self);
-				      i = (Integer) _Tuple.getItem(0);
+				      i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				      if (!_in_nb) {
 				        _and = false;
 				      } else {
 				        final String l;
 				        Tuple _Tuple_1 = new Tuple(new Object[] {String.class});
 				        boolean _in_nb_1 = in_nb(_Tuple_1, this.self);
-				        l = (String) _Tuple_1.getItem(0);
+				        l = _in_nb_1 ? (String) _Tuple_1.getItem(0) : null;
 				        boolean _not = (!_in_nb_1);
 				        _and = _not;
 				      }
@@ -877,7 +877,7 @@ public class XklaimCompilerTest {
 				    Integer i = null;
 				    Tuple _Tuple = new Tuple(new Object[] {Integer.class, this.s});
 				    boolean _in_nb = in_nb(_Tuple, this.self);
-				    i = (Integer) _Tuple.getItem(0);
+				    i = _in_nb ? (Integer) _Tuple.getItem(0) : null;
 				    if (_in_nb) {
 				    }
 				    String i_1 = null;
